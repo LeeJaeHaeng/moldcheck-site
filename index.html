@@ -637,7 +637,7 @@ var s=document.createElement('script');s.src=u;s.async=false;s.onerror=function(
         <div class="shotscroll"><img src="img/hero.jpg" width="1800" height="1075" loading="lazy" alt="MoldCheck 화면 — 몰드베이스 3D 위에 오류·경고 위치가 표시된 모습"></div>
         <div class="shothint mono">← 좌우로 밀어서 보기 →</div>
       </div>
-      <p class="note mono center" style="margin-top:12px">사내용 빌드 화면 — 내장 샘플 몰드베이스(부품 246개 · 홀 1,940개)를 열어 검사한 모습입니다.</p>
+      <p class="note mono center" style="margin-top:12px">사내용 빌드 화면 — 시험용으로 만든 합성 몰드베이스(판 9장 · 홀 37개)를 열어 검사한 모습입니다.</p>
     </div>
     <div class="acc reveal" id="accuracy" aria-label="측정된 정확도">
       <div><b>100%</b><span>재현율 — 정답 홀 52개를 모두 인식</span></div>
@@ -829,7 +829,7 @@ var HOLES=[
 {id:11,x:392,y:125,r:3,spec:'Ø6 관통',rule:12,sev:'warn',measure:'벽~외곽 5.0 < 1.0 × 6 = 6.0',fix:'X 392 → 388 (외곽 거리 9)'},
 {id:12,x:100,y:150,r:4,spec:'Ø8 막힌 홀  깊이 200 (횡)',rule:5,sev:'info',measure:'L/D 25 > 20',fix:'양쪽에서 드릴(각 100) 또는 Ø10으로 변경'}];
 var FEATS=[
-{t:'홀 자동 인식',s:'탭·여유공·C.B·접시·리머·장공·수로',d:'B-rep 형상에서 홀을 직접 인식합니다. 탭 · 여유공 · 카운터보어 · 접시 · 리머 · 장공 · 냉각수로를 구분하고, 판 역할(고정측 설치판, 형판, 리테이너 …)도 자동 분류합니다. 내장 샘플 몰드베이스(부품 246개)에서 1,940개 홀을 인식합니다.',img:'img/hero.jpg',max:'100%'},
+{t:'홀 자동 인식',s:'탭·여유공·C.B·접시·리머·장공·수로',d:'B-rep 형상에서 홀을 직접 인식합니다. 탭 · 여유공 · 카운터보어 · 접시 · 리머 · 장공 · 냉각수로를 구분하고, 판 역할(고정측 설치판, 형판, 리테이너 …)도 자동 분류합니다. 부품 수백 개, 홀 수천 개짜리 몰드베이스도 한 번에 인식합니다.',img:'img/hero.jpg',max:'100%'},
 {t:'26개 검사 규칙 · 규격 대조',s:'출처 링크 · 근거 등급 A/B/G/C',d:'카운터보어 깊이/지름, 탭 깊이, 심공, 비표준 드릴, 홀 교차·살두께, 체결 대응 누락, 이젝터핀 관통·경로·머리 자리, 냉각 회로 출구·니플·정체·O링 자리까지 검사합니다. 규칙마다 어느 표에서 왔는지와 등급이 붙어 있고, 개별로 끄거나 심각도를 바꿀 수 있습니다.',img:'img/detail.jpg',max:'380px'},
 {t:'3D에서 바로 수정 → NX 저널',s:'드라이런 기본 · 변경 목록 CSV',d:'홀 직경·깊이·규격을 3D에서 고치거나 추가·삭제하면 변경 목록과 NX 저널(Python)이 만들어집니다. 저널은 드라이런이 기본이라 NX에서 변경 예정 목록을 먼저 확인한 뒤 적용합니다.',img:'img/detail.jpg',max:'380px'},
 {t:'리비전 비교',s:'홀 추가·삭제·이동·규격 변경 자동 대조',d:'이전 도면을 열면 현재 도면과 홀 단위로 대조해 추가·삭제·이동·규격 변경을 찾고, 신규 오류와 해결된 오류를 따로 보여줍니다.',img:'img/hero.jpg',max:'100%'},
