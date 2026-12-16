@@ -8,14 +8,14 @@
 <meta property="og:title" content="MoldCheck — 가공 전에 잡는다. 홀 하나까지.">
 <meta property="og:description" content="몰드베이스·금형·기계가공 부품 CAD 설계검사. 26개 규칙, 규격 대조, NX 저널 출력.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://leejaehaeng.github.io/moldcheck-site/img/hero.jpg">
+<meta property="og:image" content="https://leejaehaeng.github.io/moldcheck-site/img/hero_synth.jpg">
 <meta property="og:url" content="https://leejaehaeng.github.io/moldcheck-site/">
 <meta property="og:site_name" content="MoldCheck">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="MoldCheck — 가공 전에 잡는다. 홀 하나까지.">
 <meta name="twitter:description" content="몰드베이스·금형·기계가공 부품 CAD 설계검사. 26개 규칙, 규격 대조, NX 저널 출력.">
-<meta name="twitter:image" content="https://leejaehaeng.github.io/moldcheck-site/img/hero.jpg">
+<meta name="twitter:image" content="https://leejaehaeng.github.io/moldcheck-site/img/hero_synth.jpg">
 <link rel="canonical" href="https://leejaehaeng.github.io/moldcheck-site/">
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#0F0E0C">
@@ -634,7 +634,7 @@ var s=document.createElement('script');s.src=u;s.async=false;s.onerror=function(
     <div class="panel" id="shot" role="tabpanel" aria-labelledby="tab-shot" hidden>
       <div class="shotframe" id="shotimg">
         <div style="display:flex;gap:6px;padding:2px 4px 10px"><span style="width:10px;height:10px;border-radius:999px;background:#3A3733"></span><span style="width:10px;height:10px;border-radius:999px;background:#3A3733"></span><span style="width:10px;height:10px;border-radius:999px;background:#3A3733"></span></div>
-        <div class="shotscroll"><img src="img/hero.jpg" width="1800" height="1075" loading="lazy" alt="MoldCheck 화면 — 몰드베이스 3D 위에 오류·경고 위치가 표시된 모습"></div>
+        <div class="shotscroll"><img src="img/hero_synth.jpg" width="1800" height="1075" loading="lazy" alt="MoldCheck 화면 — 몰드베이스 3D 위에 오류·경고 위치가 표시된 모습"></div>
         <div class="shothint mono">← 좌우로 밀어서 보기 →</div>
       </div>
       <p class="note mono center" style="margin-top:12px">사내용 빌드 화면 — 시험용으로 만든 합성 몰드베이스(판 9장 · 홀 37개)를 열어 검사한 모습입니다.</p>
@@ -682,7 +682,7 @@ var s=document.createElement('script');s.src=u;s.async=false;s.onerror=function(
         <div><b>STEP</b><span>AP203 · AP214 · AP242</span></div>
         <div><b>prt</b><span>NX 부품 파일 직접 열기 — 실험 지원 (NX 10 부품 파일로 확인, 어셈블리 .prt 제외). 열리지 않으면 변환 저널로 x_t 로 바꿉니다</span></div>
         <div><b>x_b</b><span>Parasolid 바이너리 — 실험 지원 (SolidWorks 샘플로 검증, NX 바이너리는 확인 중)</span></div>
-        <div><b>DXF · DWG</b><span>2D 부품도 대조, 2D 편집 → 3D 변환 (DWG 는 사내 변환 서버 옵션)</span></div>
+        <div><b>DXF · DWG</b><span>2D 부품도 대조, 2D 편집 → 3D 변환. DWG 는 AutoCAD 2000 이후 형식을 바로 읽습니다(R14 이전 도면은 다시 저장해 여는 것을 권장)</span></div>
         <div><b>내보내기</b><span>NX 저널(Python) · CSV · Excel · PDF · DXF · PNG · 확인 요청서(HTML)</span></div>
       </div>
     </div>
@@ -716,7 +716,7 @@ var s=document.createElement('script');s.src=u;s.async=false;s.onerror=function(
       <div class="plan">
         <h3>사내 서버 옵션</h3>
         <div class="tag mono">견적 문의 · 별도 협의</div>
-        <ul><li>DWG 변환 · 한→중 번역 프록시를 사내망에 설치</li><li>고객사별 규칙 프로필 관리</li><li>설치형(Windows) 패키징</li></ul>
+        <ul><li>한→중 번역 프록시를 사내망에 설치</li><li>고객사별 규칙 프로필 관리</li><li>설치형(Windows) 패키징</li></ul>
         <a href="#contact" class="btn btn-sec">협의 요청</a>
       </div>
     </div>
@@ -829,12 +829,12 @@ var HOLES=[
 {id:11,x:392,y:125,r:3,spec:'Ø6 관통',rule:12,sev:'warn',measure:'벽~외곽 5.0 < 1.0 × 6 = 6.0',fix:'X 392 → 388 (외곽 거리 9)'},
 {id:12,x:100,y:150,r:4,spec:'Ø8 막힌 홀  깊이 200 (횡)',rule:5,sev:'info',measure:'L/D 25 > 20',fix:'양쪽에서 드릴(각 100) 또는 Ø10으로 변경'}];
 var FEATS=[
-{t:'홀 자동 인식',s:'탭·여유공·C.B·접시·리머·장공·수로',d:'B-rep 형상에서 홀을 직접 인식합니다. 탭 · 여유공 · 카운터보어 · 접시 · 리머 · 장공 · 냉각수로를 구분하고, 판 역할(고정측 설치판, 형판, 리테이너 …)도 자동 분류합니다. 부품 수백 개, 홀 수천 개짜리 몰드베이스도 한 번에 인식합니다.',img:'img/hero.jpg',max:'100%'},
-{t:'26개 검사 규칙 · 규격 대조',s:'출처 링크 · 근거 등급 A/B/G/C',d:'카운터보어 깊이/지름, 탭 깊이, 심공, 비표준 드릴, 홀 교차·살두께, 체결 대응 누락, 이젝터핀 관통·경로·머리 자리, 냉각 회로 출구·니플·정체·O링 자리까지 검사합니다. 규칙마다 어느 표에서 왔는지와 등급이 붙어 있고, 개별로 끄거나 심각도를 바꿀 수 있습니다.',img:'img/detail.jpg',max:'380px'},
-{t:'3D에서 바로 수정 → NX 저널',s:'드라이런 기본 · 변경 목록 CSV',d:'홀 직경·깊이·규격을 3D에서 고치거나 추가·삭제하면 변경 목록과 NX 저널(Python)이 만들어집니다. 저널은 드라이런이 기본이라 NX에서 변경 예정 목록을 먼저 확인한 뒤 적용합니다.',img:'img/detail.jpg',max:'380px'},
-{t:'리비전 비교',s:'홀 추가·삭제·이동·규격 변경 자동 대조',d:'이전 도면을 열면 현재 도면과 홀 단위로 대조해 추가·삭제·이동·규격 변경을 찾고, 신규 오류와 해결된 오류를 따로 보여줍니다.',img:'img/hero.jpg',max:'100%'},
+{t:'홀 자동 인식',s:'탭·여유공·C.B·접시·리머·장공·수로',d:'B-rep 형상에서 홀을 직접 인식합니다. 탭 · 여유공 · 카운터보어 · 접시 · 리머 · 장공 · 냉각수로를 구분하고, 판 역할(고정측 설치판, 형판, 리테이너 …)도 자동 분류합니다. 부품 수백 개, 홀 수천 개짜리 몰드베이스도 한 번에 인식합니다.',img:'img/hero_synth.jpg',max:'100%'},
+{t:'26개 검사 규칙 · 규격 대조',s:'출처 링크 · 근거 등급 A/B/G/C',d:'카운터보어 깊이/지름, 탭 깊이, 심공, 비표준 드릴, 홀 교차·살두께, 체결 대응 누락, 이젝터핀 관통·경로·머리 자리, 냉각 회로 출구·니플·정체·O링 자리까지 검사합니다. 규칙마다 어느 표에서 왔는지와 등급이 붙어 있고, 개별로 끄거나 심각도를 바꿀 수 있습니다.',img:'img/detail_synth.jpg',max:'380px'},
+{t:'3D에서 바로 수정 → NX 저널',s:'드라이런 기본 · 변경 목록 CSV',d:'홀 직경·깊이·규격을 3D에서 고치거나 추가·삭제하면 변경 목록과 NX 저널(Python)이 만들어집니다. 저널은 드라이런이 기본이라 NX에서 변경 예정 목록을 먼저 확인한 뒤 적용합니다.',img:'img/detail_synth.jpg',max:'380px'},
+{t:'리비전 비교',s:'홀 추가·삭제·이동·규격 변경 자동 대조',d:'이전 도면을 열면 현재 도면과 홀 단위로 대조해 추가·삭제·이동·규격 변경을 찾고, 신규 오류와 해결된 오류를 따로 보여줍니다.',img:'img/hero_synth.jpg',max:'100%'},
 {t:'2D ↔ 3D 대조 · 2D 설계',s:'DXF/DWG 대조, 2D로 그려 3D 생성',d:'2D 부품도(DXF/DWG)의 원·주기·수량을 3D 판과 자동 정렬해 대조합니다. 반대로 도면을 불러와 외곽·홀을 편집하거나 빈 판에 포켓·홀을 그려 3D 부품을 만들고 바로 검사할 수 있습니다.',img:'img/xcheck.jpg',max:'420px'},
-{t:'리포트 · 가공 데이터 · 고객 확인',s:'PDF/Excel · BOM · 한/중 확인 요청서',d:'검사 리포트(PDF/Excel), 가공 좌표표·집계·표준품 BOM·비표준 편차, 그리고 3D 스냅샷이 담긴 고객 확인 요청서(한/중)를 내보냅니다. 고객 회신 파일을 읽어 확인/오탐 피드백으로 반영합니다.',img:'img/hero.jpg',max:'100%'}];
+{t:'리포트 · 가공 데이터 · 고객 확인',s:'PDF/Excel · BOM · 한/중 확인 요청서',d:'검사 리포트(PDF/Excel), 가공 좌표표·집계·표준품 BOM·비표준 편차, 그리고 3D 스냅샷이 담긴 고객 확인 요청서(한/중)를 내보냅니다. 고객 회신 파일을 읽어 확인/오탐 피드백으로 반영합니다.',img:'img/hero_synth.jpg',max:'100%'}];
 var FAQS=[
 ['도면이 외부로 나가나요?','CAD 파일과 도면 데이터는 PC 안에서만 처리되며 서버로 전송되지 않습니다. 다만 화면 글꼴을 Google Fonts에서 내려받으므로 인터넷 연결 시 글꼴 요청이 발생합니다(도면 데이터는 포함되지 않으며, 오프라인 PC에서는 시스템 글꼴로 동작합니다). 주석 한→중 자동 번역을 켠 경우에만 입력한 주석 문장이 번역 API로 전송되며, 이 기능은 끌 수 있습니다.'],
 ['오탐이 나오면요?','항목에서 "오탐"을 누르면 피드백 파일로 모입니다. 파일럿에서 이 피드백으로 규칙 기준을 귀사 관행에 맞게 조정합니다. 규칙은 개별로 끄거나 심각도를 바꿀 수 있습니다.'],

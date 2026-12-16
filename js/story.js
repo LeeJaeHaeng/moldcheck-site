@@ -22,9 +22,10 @@ renderer.setClearColor(0x000000,0);
 function clamp01(x){ return x<0?0:x>1?1:x; }
 function seg01(p,a,b){ return clamp01((p-a)/(b-a)); }
 function sm(t){ return t*t*(3-2*t); }
-function eio(t){ return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2; }
-function eout(t){ return 1-Math.pow(1-t,3); }
-function eback(t){ var c1=1.4,c3=c1+1; return 1+c3*Math.pow(t-1,3)+c1*Math.pow(t-1,2); }
+// 이징 곡선 — 3차 가속·감속과 살짝 넘쳤다 돌아오는 곡선을 직접 풀어 쓴 식(다른 라이브러리 코드를 옮기지 않음)
+function eio(t){ var u=t<.5?2*t:2-2*t, v=u*u*u/2; return t<.5?v:1-v; }
+function eout(t){ var u=1-t; return 1-u*u*u; }
+function eback(t){ var s=1.4, u=t-1; return 1+u*u*((s+1)*u+s); }
 function lerp(a,b,t){ return a+(b-a)*t; }
 function vis(p,a,b,f){ f=f||.026; return sm(seg01(p,a,a+f))*(1-sm(seg01(p,b-f,b))); }
 var seed=20261006; function rnd(){ seed=(Math.imul(seed,1664525)+1013904223)>>>0; return seed/4294967296; }   // 결정적 난수 — 매번 같은 모양
