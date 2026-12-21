@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MoldCheck — 가공 전에 홀 설계 오류를 자동으로 잡는 CAD 설계검사 에디터</title>
+<title>MoldCheck — 가공 전에 홀 설계 오류를 자동으로 잡는 CAD 도면 검사 프로그램</title>
 <meta name="description" content="x_t·STEP·DWG·DXF 도면을 열면 탭·여유공·카운터보어·냉각수로·이젝터핀을 인식하고 KS·JIS·ISO 규격과 대조해 설계 오류를 찾아냅니다. 도면 데이터는 PC를 벗어나지 않습니다. TIGER MOLD&BASE · TLAB.">
 <meta property="og:title" content="MoldCheck — 가공 전에 잡는다. 홀 하나까지.">
-<meta property="og:description" content="몰드베이스·금형·기계가공 부품 CAD 설계검사. 26개 규칙, 규격 대조, NX 저널 출력.">
+<meta property="og:description" content="몰드베이스·금형·기계가공 부품 CAD 도면 검사. 26개 규칙, 규격 대조, PDF · Excel 리포트.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://leejaehaeng.github.io/moldcheck-site/img/hero_synth.jpg">
 <meta property="og:url" content="https://leejaehaeng.github.io/moldcheck-site/">
@@ -14,7 +14,7 @@
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="MoldCheck — 가공 전에 잡는다. 홀 하나까지.">
-<meta name="twitter:description" content="몰드베이스·금형·기계가공 부품 CAD 설계검사. 26개 규칙, 규격 대조, NX 저널 출력.">
+<meta name="twitter:description" content="몰드베이스·금형·기계가공 부품 CAD 도면 검사. 26개 규칙, 규격 대조, PDF · Excel 리포트.">
 <meta name="twitter:image" content="https://leejaehaeng.github.io/moldcheck-site/img/hero_synth.jpg">
 <link rel="canonical" href="https://leejaehaeng.github.io/moldcheck-site/">
 <meta name="robots" content="index,follow">
@@ -485,7 +485,7 @@ window.__storyFail=window.__storyStatic;
 var t=0,arm=function(){clearTimeout(t);if(document.hidden||window.__storyOff||d.classList.contains('story-ready'))return;
 t=setTimeout(function(){if(!document.hidden&&!d.classList.contains('story-ready'))window.__storyFail();},8000);};
 document.addEventListener('visibilitychange',arm);arm();   /* 뒤 탭에서 열어 둔 동안은 세지 않는다 (그 동안은 화면을 그리지 않으므로) */
-['js/three.min.js','js/story.js?v=20261006'].forEach(function(u){   /* story.js 를 고치면 v 값을 바꾼다 — 예전 파일이 캐시에 남아 새 본문과 어긋나지 않게 */
+['js/three.min.js','js/story.js?v=20261221'].forEach(function(u){   /* story.js 를 고치면 v 값을 바꾼다 — 예전 파일이 캐시에 남아 새 본문과 어긋나지 않게 */
 var s=document.createElement('script');s.src=u;s.async=false;s.onerror=function(){window.__storyFail();};document.head.appendChild(s);});
 }catch(e){window.__storyOff=true;try{d.classList.remove('story-on');d.classList.remove('story-short');}catch(_){}}})();
 </script>
@@ -528,7 +528,7 @@ var s=document.createElement('script');s.src=u;s.async=false;s.onerror=function(
 
     <div class="st-hero" id="hero"><div class="wrap">
       <div class="st-hero-in">
-        <div class="mono in d1 st-eyebrow">CAD 설계검사 에디터<span class="st-eb2"> — 몰드베이스 · 금형 · 기계가공</span></div>
+        <div class="mono in d1 st-eyebrow">CAD 도면 검사 프로그램<span class="st-eb2"> — 몰드베이스 · 금형 · 기계가공</span></div>
         <h1 class="disp h1 in d2">가공 전에 잡는다.<br><span>홀 하나까지.</span></h1>
         <p class="in d3">도면을 열면 탭·여유공·카운터보어·냉각수로·이젝터핀을 인식하고 KS · JIS · ISO 규격과 대조해, 잘못 설계된 곳을 3D 위에 바로 보여줍니다. CAD 파일은 PC 안에서만 처리됩니다.</p>
         <div class="in d4 st-cta">
@@ -542,7 +542,7 @@ var s=document.createElement('script');s.src=u;s.async=false;s.onerror=function(
       <article class="st-cap">
         <div class="st-no mono"><b>01</b>열기</div>
         <h2>받은 파일을 그대로 엽니다</h2>
-        <p>x_t · STEP 3D 모델은 변환 없이 열고, DXF 부품도는 판으로 세워 3D로 만듭니다. 파일은 PC 밖으로 나가지 않습니다.</p>
+        <p>x_t · STEP 3D 모델은 변환 없이 열고, DXF · DWG 부품도는 도면 검토 화면에서 열어 3D 판과 맞대 봅니다. 파일은 PC 밖으로 나가지 않습니다.</p>
       </article>
       <article class="st-cap">
         <div class="st-no mono"><b>02</b>인식</div>
@@ -559,10 +559,10 @@ var s=document.createElement('script');s.src=u;s.async=false;s.onerror=function(
       </article>
       <article class="st-cap">
         <div class="st-no mono"><b>04</b>회신</div>
-        <h2>주석 달아 보내고, 고친 내용은 NX로</h2>
-        <p>고칠 곳에 주석을 달아 고객에게 보냅니다. 한→중 번역을 켜면 중국어가 함께 붙습니다. 3D에서 고친 내용은 NX 저널과 변경 목록으로 나옵니다.</p>
+        <h2>주석 달아 리포트로 보냅니다</h2>
+        <p>검사 결과는 PDF · Excel 리포트로, 2D 도면에는 고칠 곳에 지시선 주석을 달아 DXF · PDF 로 고객에게 보냅니다. 한→중 번역을 켜면 AI 번역한 중국어가 "AI 번역" 표시와 함께 붙습니다.</p>
         <ul class="st-chips" aria-label="내보내기 형식">
-          <li>NX 저널</li><li>변경 목록 CSV</li><li>PDF 리포트</li><li>Excel</li><li>확인 요청서</li><li>DXF</li>
+          <li>PDF 리포트</li><li>Excel</li><li>검사 리포트</li><li>지시선 주석</li><li>한→중 AI 번역</li><li>검토 도면 DXF · PDF</li>
         </ul>
       </article>
     </div></div></div>
@@ -577,7 +577,7 @@ var s=document.createElement('script');s.src=u;s.async=false;s.onerror=function(
         <div><dt>결과</dt><dd>볼트 머리가 들어가지 않음</dd></div>
         <div><dt>근거</dt><dd>A등급 · ISO 4762</dd></div>
       </dl>
-      <div class="st-fix"><span class="mono">수정안 → NX 저널</span><b>C.B 지름 9.5 → 11</b><em class="mono">KS B 0236 · M6</em></div>
+      <div class="st-fix"><span class="mono">수정안</span><b>C.B 지름 9.5 → 11</b><em class="mono">KS B 0236 · M6</em></div>
     </aside>
     <div class="st-note" id="stNote" aria-hidden="true"><b>[1]</b>C.B 지름 9.5 → 11 로 수정 요청<span>请将沉头孔直径由 9.5 改为 11</span></div>
 
@@ -654,7 +654,7 @@ var s=document.createElement('script');s.src=u;s.async=false;s.onerror=function(
   <div class="wrap">
     <div class="sec-head reveal">
       <div class="eyebrow mono">자세히</div>
-      <h2 class="sec-h">열고, 검사하고, 고치고, 내보내기까지.</h2>
+      <h2 class="sec-h">열고, 검사하고, 리포트로 보내기까지.</h2>
     </div>
     <div class="tabs" role="tablist" aria-label="자세히">
       <button type="button" role="tab" id="tab-features" aria-controls="features" aria-selected="true">기능<b>6</b></button>
@@ -676,14 +676,14 @@ var s=document.createElement('script');s.src=u;s.async=false;s.onerror=function(
       <div id="rulelist" class="rulelist"></div>
     </div>
     <div class="panel" id="formats" role="tabpanel" aria-labelledby="tab-formats" hidden>
-      <p class="fmt-p">NX 작업 흐름 그대로. 서버나 CAD 라이선스 서버 연결 없이 파일을 열면 끝이고, prt → x_t 변환 저널이 함께 제공됩니다.</p>
+      <p class="fmt-p">NX 사용자에게 익숙한 작업 흐름. 서버나 CAD 라이선스 서버 연결 없이 파일을 열면 끝입니다.</p>
       <div class="fmt">
         <div><b>x_t</b><span>Parasolid 텍스트 v19 · v29 (NX 내보내기)</span></div>
         <div><b>STEP</b><span>AP203 · AP214 · AP242</span></div>
-        <div><b>prt</b><span>NX 부품 파일 직접 열기 — 실험 지원 (NX 10 부품 파일로 확인, 어셈블리 .prt 제외). 열리지 않으면 변환 저널로 x_t 로 바꿉니다</span></div>
-        <div><b>x_b</b><span>Parasolid 바이너리 — 실험 지원 (SolidWorks 샘플로 검증, NX 바이너리는 확인 중)</span></div>
-        <div><b>DXF · DWG</b><span>2D 부품도 대조, 2D 편집 → 3D 변환. DWG 는 AutoCAD 2000 이후 형식을 바로 읽습니다(R14 이전 도면은 다시 저장해 여는 것을 권장)</span></div>
-        <div><b>내보내기</b><span>NX 저널(Python) · CSV · Excel · PDF · DXF · PNG · 확인 요청서(HTML)</span></div>
+        <div><b>prt</b><span>NX 부품 파일 직접 열기 — 실험 지원 (NX 10 부품 파일로 확인, 어셈블리 .prt 제외). 열리지 않으면 x_t 로 내보낸 파일을 엽니다</span></div>
+        <div><b>x_b</b><span>Parasolid 바이너리 — 실험 지원</span></div>
+        <div><b>DXF · DWG</b><span>2D 부품도 대조 · 도면 검토(지시선 주석 · 검토 구름). DWG 는 AutoCAD 2000 이후 형식을 바로 읽습니다(R14 이전 도면은 다시 저장해 여는 것을 권장)</span></div>
+        <div><b>내보내기</b><span>PDF · Excel 리포트 · 검사 리포트(텍스트) · 검토 도면(DXF · PDF) · 피드백(Excel)</span></div>
       </div>
     </div>
     <div class="panel" id="faq" role="tabpanel" aria-labelledby="tab-faq" hidden>
@@ -710,7 +710,7 @@ var s=document.createElement('script');s.src=u;s.async=false;s.onerror=function(
       <div class="plan hi">
         <h3>기기 라이선스</h3>
         <div class="tag mono">견적 문의 · 기기 단위</div>
-        <ul><li>단일 실행 파일 + prt→x_t 변환 저널</li><li>26개 검사 규칙 · 리비전 비교 · 2D 대조 · 2D 설계 · 리포트 전부</li><li>규칙·규격 표 업데이트</li></ul>
+        <ul><li>단일 실행 파일 (설치 · 서버 불필요)</li><li>26개 검사 규칙 · 리비전 비교 · 2D 대조 · 도면 검토 · 리포트 전부</li><li>규칙·규격 표 업데이트</li></ul>
         <a href="#contact" class="btn btn-pri">견적 요청</a>
       </div>
       <div class="plan">
@@ -770,6 +770,7 @@ var s=document.createElement('script');s.src=u;s.async=false;s.onerror=function(
     <div class="foot">
       <div class="disp" style="font-size:22px;font-weight:700">Mold<span style="color:#D97757">Check</span></div>
       <div class="mono note">© 2026 TIGER MOLD&amp;BASE · TLAB — <a href="eula.html">사용권 계약</a> · <a href="privacy.html">개인정보처리방침</a> · <a href="notices.html">오픈소스 고지</a> · three.js / pako (MIT), IBM Plex · Barlow (OFL)</div>
+      <div class="mono note" style="margin-top:6px">AutoCAD, DWG, DXF는 Autodesk, Inc.의, NX, Parasolid는 Siemens의, SOLIDWORKS는 Dassault Systèmes의 상표 또는 등록상표입니다. MoldCheck는 위 회사들과 관계가 없으며 위 회사들의 보증이나 후원을 받지 않았습니다.</div>
     </div>
   </div>
 </section>
@@ -831,14 +832,14 @@ var HOLES=[
 var FEATS=[
 {t:'홀 자동 인식',s:'탭·여유공·C.B·접시·리머·장공·수로',d:'B-rep 형상에서 홀을 직접 인식합니다. 탭 · 여유공 · 카운터보어 · 접시 · 리머 · 장공 · 냉각수로를 구분하고, 판 역할(고정측 설치판, 형판, 리테이너 …)도 자동 분류합니다. 부품 수백 개, 홀 수천 개짜리 몰드베이스도 한 번에 인식합니다.',img:'img/hero_synth.jpg',max:'100%'},
 {t:'26개 검사 규칙 · 규격 대조',s:'출처 링크 · 근거 등급 A/B/G/C',d:'카운터보어 깊이/지름, 탭 깊이, 심공, 비표준 드릴, 홀 교차·살두께, 체결 대응 누락, 이젝터핀 관통·경로·머리 자리, 냉각 회로 출구·니플·정체·O링 자리까지 검사합니다. 규칙마다 어느 표에서 왔는지와 등급이 붙어 있고, 개별로 끄거나 심각도를 바꿀 수 있습니다.',img:'img/detail_synth.jpg',max:'380px'},
-{t:'3D에서 바로 수정 → NX 저널',s:'드라이런 기본 · 변경 목록 CSV',d:'홀 직경·깊이·규격을 3D에서 고치거나 추가·삭제하면 변경 목록과 NX 저널(Python)이 만들어집니다. 저널은 드라이런이 기본이라 NX에서 변경 예정 목록을 먼저 확인한 뒤 적용합니다.',img:'img/detail_synth.jpg',max:'380px'},
+{t:'검사 결과 · 수정안',s:'걸린 규칙 · 근거 · 수정안을 홀마다',d:'걸린 홀을 누르면 어느 규칙에 무슨 근거로 걸렸는지와 수정안(예: C.B 지름 9.5 → 11)이 함께 보입니다. 항목마다 확인 · 오탐을 표시해 두면 피드백 파일로 모여, 규칙 기준을 귀사 관행에 맞게 조정하는 데 씁니다.',img:'img/detail_synth.jpg',max:'380px'},
 {t:'리비전 비교',s:'홀 추가·삭제·이동·규격 변경 자동 대조',d:'이전 도면을 열면 현재 도면과 홀 단위로 대조해 추가·삭제·이동·규격 변경을 찾고, 신규 오류와 해결된 오류를 따로 보여줍니다.',img:'img/hero_synth.jpg',max:'100%'},
-{t:'2D ↔ 3D 대조 · 2D 설계',s:'DXF/DWG 대조, 2D로 그려 3D 생성',d:'2D 부품도(DXF/DWG)의 원·주기·수량을 3D 판과 자동 정렬해 대조합니다. 반대로 도면을 불러와 외곽·홀을 편집하거나 빈 판에 포켓·홀을 그려 3D 부품을 만들고 바로 검사할 수 있습니다.',img:'img/xcheck.jpg',max:'420px'},
-{t:'리포트 · 가공 데이터 · 고객 확인',s:'PDF/Excel · BOM · 한/중 확인 요청서',d:'검사 리포트(PDF/Excel), 가공 좌표표·집계·표준품 BOM·비표준 편차, 그리고 3D 스냅샷이 담긴 고객 확인 요청서(한/중)를 내보냅니다. 고객 회신 파일을 읽어 확인/오탐 피드백으로 반영합니다.',img:'img/hero_synth.jpg',max:'100%'}];
+{t:'2D ↔ 3D 대조 · 도면 검토',s:'DXF/DWG 대조 · 지시선 주석 · 검토 구름',d:'2D 부품도(DXF/DWG)의 원·주기·수량을 3D 판과 자동 정렬해 대조합니다. 도면 검토 화면에서는 고칠 곳에 지시선 주석과 검토 구름을 달고, DXF 저장 · PDF 인쇄로 고객에게 보낼 파일을 만듭니다.',img:'img/xcheck.jpg',max:'420px'},
+{t:'리포트 · 주석 · 번역',s:'PDF/Excel · 지시선 주석 · 한→중 AI 번역',d:'검사 리포트를 PDF · Excel 로 내보냅니다. 2D 도면 검토에서 단 지시선 주석은 한→중 번역을 켜면 AI 번역한 중국어가 "AI 번역" 표시와 함께 붙습니다. 번역을 켜면 입력한 주석 문장이 미국의 Groq 서버로 전송되므로 개인정보는 적지 마세요.',img:'img/hero_synth.jpg',max:'100%'}];
 var FAQS=[
-['도면이 외부로 나가나요?','CAD 파일과 도면 데이터는 PC 안에서만 처리되며 서버로 전송되지 않습니다. 다만 화면 글꼴을 Google Fonts에서 내려받으므로 인터넷 연결 시 글꼴 요청이 발생합니다(도면 데이터는 포함되지 않으며, 오프라인 PC에서는 시스템 글꼴로 동작합니다). 주석 한→중 자동 번역을 켠 경우에만 입력한 주석 문장이 번역 API로 전송되며, 이 기능은 끌 수 있습니다.'],
+['도면이 외부로 나가나요?','CAD 파일과 도면 데이터는 PC 안에서만 처리되며 서버로 전송되지 않습니다. 다만 화면 글꼴을 Google Fonts에서 내려받으므로 인터넷 연결 시 글꼴 요청이 발생합니다(도면 데이터는 포함되지 않으며, 오프라인 PC에서는 시스템 글꼴로 동작합니다). 주석 한→중 번역을 켠 경우에만 입력한 주석 문장이 미국의 Groq 서버(번역 API)로 전송됩니다. 주석에 개인정보는 적지 마시고, 번역이 필요 없으면 끌 수 있습니다. 번역 결과에는 "AI 번역" 표시가 붙습니다.'],
 ['오탐이 나오면요?','항목에서 "오탐"을 누르면 피드백 파일로 모입니다. 파일럿에서 이 피드백으로 규칙 기준을 귀사 관행에 맞게 조정합니다. 규칙은 개별로 끄거나 심각도를 바꿀 수 있습니다.'],
-['NX 저널은 바로 적용되나요?','기본이 드라이런입니다. NX에서 재생하면 변경 예정 목록만 출력하고, 확인 후 플래그를 바꿔 실제 적용합니다. 저널은 문법 검사까지 마쳤지만 NX에서의 실제 재생은 파일럿에서 함께 확인합니다.'],
+['NX 가 없어도 되나요?','네. CAD 프로그램이나 라이선스 서버 없이 파일만 있으면 됩니다. x_t · STEP 은 그대로 열고, NX 부품 파일(.prt)은 실험 지원입니다 — 열리지 않으면 x_t 로 내보낸 파일을 여세요.'],
 ['특수 구조 금형도 되나요?','2판·3판·슬라이드 코어·설치판이 큰 금형에서 판 역할 인식을 검증했습니다. 인식하지 못하는 구조라면 프로그램이 그 사실을 알리고, 속성에서 역할을 수동 지정할 수 있습니다.'],
 ['모든 오류를 다 찾아주나요?','아니요. 검사 결과는 설계 검토를 돕는 참고 자료입니다. 미검출·오검출이 있을 수 있으며, 가공·발주 전 담당 설계자의 확인이 필요합니다. 규칙마다 근거와 등급을 표시하니 어떤 기준으로 판단했는지 확인하실 수 있습니다.']];
 var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
@@ -888,7 +889,7 @@ function detailHTML(h){
       '<div class="mono" style="font-size:12px;margin-top:4px">측정: '+esc(h.measure)+'</div>'+
       '<div class="mono" style="font-size:12px;color:#9A958B">근거 '+r[2]+'등급 · '+esc(r[3].map(function(k){return SRC[k]}).join(' · '))+'</div></div>'+
     '<div style="border:1px solid rgba(217,119,87,.45);border-radius:10px;padding:14px 16px;background:rgba(217,119,87,.08);display:flex;flex-direction:column;gap:6px">'+
-      '<div class="mono" style="font-size:11px;color:#D97757;letter-spacing:.08em">수정안 → NX 저널</div>'+
+      '<div class="mono" style="font-size:11px;color:#D97757;letter-spacing:.08em">수정안</div>'+
       '<div style="font-size:14px">'+esc(h.fix)+'</div></div>'+
     '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">'+
       '<span class="'+cls('chip',fb==='confirm')+'" data-fb="confirm">확인 필요</span>'+

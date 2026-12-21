@@ -389,7 +389,7 @@ function update(p,time){
   var cardIn=sm(R(p,T.card)), cardO=cardIn*(mobile?1-sm(seg01(p,T.cap[2][1]-.03,T.cap[2][1])):endOut);                   // 모바일: 카드는 03 단계에서만 (04 에서는 주석이 주인공)
   if(mobile&&cardO>.004){ var ch=capH[2]; if(ch&&stage.__ch!==ch){ stage.__ch=ch; stage.style.setProperty('--capH',ch+'px'); } }   // 모바일: 카드를 자막 바로 위에
   setO(elCard,cardO,(1-cardIn)*18);
-  var fixed=fix>.55; if(elCard&&elCard.__fx!==fixed){ elCard.__fx=fixed; elCard.classList.toggle('fixed',fixed); if(elBadge) elBadge.textContent=fixed?'수정됨':'오류'; }
+  var fixed=fix>.55; if(elCard&&elCard.__fx!==fixed){ elCard.__fx=fixed; elCard.classList.toggle('fixed',fixed); if(elBadge) elBadge.textContent=fixed?'수정 요청':'오류'; }
   var hp=proj(X(BAD.u),bolt.position.y+3,Z(BAD.v)), sr=stage.getBoundingClientRect(), tone=fixed?css(COL.ok):css(COL.err);
   if(leadCard){ if(cardO>.004&&elCard){ var r=elCard.getBoundingClientRect(), tx=mobile?Math.max(r.left-sr.left+24,Math.min(r.right-sr.left-24,hp[0])):r.left-sr.left, tyy=mobile?r.top-sr.top:Math.max(r.top-sr.top+26,Math.min(r.bottom-sr.top-26,hp[1]+30));
       leadCard.setAttribute('d','M'+hp[0].toFixed(1)+' '+hp[1].toFixed(1)+' L'+tx.toFixed(1)+' '+tyy.toFixed(1));
